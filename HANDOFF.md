@@ -2,32 +2,40 @@
 
 ## Finished
 
-- Closed the hosted Control API gap where graph delete, run cancel, and run replay silently ignored request bodies.
-- Reused the existing bounded empty-body guard so every header-only mutation now rejects payloads before dispatch.
-- Added regressions proving rejected deletes preserve the graph and rejected run mutations never reach the lifecycle port.
+- Verified PR #381 and exact-main CI before Snowflake mutation.
+- Ran the one permitted exact-RC29 failure candidate with no automatic retry.
+- Proved closed-connection recovery and fail-closed invalid OAuth behavior.
+- Began cleanup at 33.94 seconds and verified every owned object absent by 36.278 seconds.
+- Recorded the sanitized failed attempt; no product or candidate change was made.
 
 ## Try It
 
-Run `uv run pytest -q tests/control/test_hosted_control.py`.
+Review `docs/evidence/phase8/2026-08-20/snowflake-rc29-failure-execution.json`.
 
 ## Checks
 
-- Ruff lint/format, strict typing across 422 files, Control-contract drift, and dependency audit passed.
-- Full pytest passed: 1,804 passed, 34 skipped; the skips require the unavailable local Docker/PostgreSQL service.
-- All CI Terraform format/init/validate/tests and Helm lint/render checks passed.
-- Wheel/sdist inspection, isolated installs, scaffold validation, full-runtime import, and scaffolded Terraform validation passed.
-- Container builds/scans and local gitleaks were unavailable because Docker, Trivy, and gitleaks are not running/installed here.
+- Protected-main CI run `32316797344` passed all five jobs on execution base `d160514`.
+- Exact RC29 image identity, rootless user, entrypoint, and protected harness equality passed.
+- Snowflake preflight identity, billing visibility, name absence, and runtime-role OAuth passed.
+- Live cleanup inventories passed: zero databases, warehouses, roles, containers, and cleanup errors.
+- Local CI-equivalent checks passed: Ruff, format, typing, contracts, 1,838 tests, and dependency audit.
+- Local boundary reproduction confirmed build-time invalid-credential rejection escapes the harness.
 
 ## Decisions
 
-- Kept the published v1 routes and response models unchanged; this only enforces their documented no-body contract.
-- Made no Phase 8, live-provider, roadmap, ticket, support, or release changes.
+- Classified the exit as a protected qualification-harness gap, not a product defect.
+- Did not consume the classified non-application rerun or weaken the objective.
+- Increased future interactive Snowflake OAuth callback windows from 120 to 1,200 seconds only.
 
 ## Remaining
 
-- Let protected CI run its PostgreSQL, container, Trivy, and gitleaks jobs.
+- Correct and protect the harness rejection boundary without changing RC29 behavior.
+- Reconcile the protected objective binding before using the one allowed classified rerun.
+- Complete the stale-fence and warehouse-timeout probes; keep the USD 0.50 bound pending billing.
+- Continue later Phase 8 lanes only after DANDER-229 closes.
 
 ## Review First
 
-- `src/dander/control/http.py`
-- `tests/control/test_hosted_control.py`
+- `docs/evidence/phase8/2026-08-20/snowflake-rc29-failure-execution.json`
+- `scripts/benchmarks/snowflake_bulk_phase8.py`
+- `tickets/DANDER-229-snowflake-failure.md`
